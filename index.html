@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科研绘图服务平台 - 专业学术插图设计</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --transition: 300ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 48px;
+            color: var(--text-primary);
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: var(--card-bg);
+            z-index: 1000;
+            transition: box-shadow var(--transition);
+        }
+
+        nav.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: color var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .banner {
+            margin-top: 64px;
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .banner-track {
+            display: flex;
+            height: 100%;
+            transition: transform 500ms ease-in-out;
+        }
+
+        .banner-slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(37,99,235,0.85) 0%, rgba(30,64,175,0.75) 100%);
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            padding: 24px;
+        }
+
+        .banner-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .banner-content p {
+            font-size: 20px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 24px;
+        }
+
+        .banner-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background var(--transition);
+        }
+
+        .banner-btn:hover {
+            background: var(--accent-dark);
+        }
+
+        .banner-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.3);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition);
+            z-index: 10;
+        }
+
+        .banner-arrow:hover {
+            background: rgba(255,255,255,0.6);
+        }
+
+        .banner-arrow.prev {
+            left: 24px;
+        }
+
+        .banner-arrow.next {
+            right: 24px;
+        }
+
+        .banner-arrow svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .banner-dots {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .banner-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .banner-dot.active {
+            background: white;
+        }
+
+        .services {
+            background: var(--card-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .service-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            padding: 8px 16px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .cases {
+            background: var(--bg);
+        }
+
+        .cases-search {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            justify-content: center;
+        }
+
+        .cases-search input {
+            width: 300px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+
+        .cases-search input:focus {
+            border-color: var(--primary);
+        }
+
+        .cases-tags {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cases-tag {
+            padding: 8px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all var(--transition);
+        }
+
+        .cases-tag:hover,
+        .cases-tag.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .case-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform var(--transition);
+        }
+
+        .case-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .case-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .case-card-content {
+            padding: 20px;
+        }
+
+        .case-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(37,99,235,0.1);
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .case-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .cases-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .cases-empty.show {
+            display: block;
+        }
+
+        .process {
+            background: var(--card-bg);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            max-width: 160px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 80px 0;
+        }
+
+        .form-section .section-title {
+            color: white;
+        }
+
+        .form-section .section-title span {
+            color: var(--accent);
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 48px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #ef4444;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .form-submit:hover {
+            background: var(--accent-dark);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .form-success svg {
+            width: 64px;
+            height: 64px;
+            fill: #22c55e;
+            margin-bottom: 16px;
+        }
+
+        .form-success h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .form-success p {
+            color: var(--text-secondary);
+        }
+
+        .faq {
+            background: var(--bg);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition);
+        }
+
+        .faq-icon::before {
+            content: '+';
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 300ms ease;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 20px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 48px 0 24px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 32px;
+        }
+
+        .footer-about h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .footer-about p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-steps {
+                flex-wrap: wrap;
+                gap: 32px;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .process-step {
+                flex: 0 0 calc(33.333% - 24px);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .banner {
+                height: 400px;
+            }
+
+            .banner-content h1 {
+                font-size: 32px;
+            }
+
+            .banner-content p {
+                font-size: 16px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cases-search {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cases-search input {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .process-step {
+                flex: 0 0 100%;
+            }
+
+            .form-card {
+                padding: 32px 24px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container">
+            <div class="logo">科研绘图</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">网站首页</a></li>
+                <li><a href="#">期刊封面</a></li>
+                <li><a href="#">摘要图 TOC</a></li>
+                <li><a href="#">论文配图</a></li>
+                <li><a href="#">科研动画</a></li>
+                <li><a href="#">合作流程</a></li>
+                <li><a href="#">服务范围</a></li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">联系我们</a></li>
+                <li><a href="#">推广充值</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner" id="banner">
+        <div class="banner-track" id="bannerTrack">
+            <div class="banner-slide" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 500%22><rect fill=%22%232563eb%22 width=%221200%22 height=%22500%22/><text x=%22600%22 y=%22250%22 font-family=%22Arial%22 font-size=%2248%22 fill=%22white%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>省心科研绘图</text></svg>')">
+                <div class="banner-content">
+                    <h1>省心科研绘图</h1>
+                    <p>专业团队打造高质量学术插图，让您的科研成果呈现更出色</p>
+                    <a href="#" class="banner-btn">立即咨询</a>
+                </div>
+            </div>
+            <div class="banner-slide" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 500%22><rect fill=%22%231e40af%22 width=%221200%22 height=%22500%22/><text x=%22600%22 y=%22250%22 font-family=%22Arial%22 font-size=%2248%22 fill=%22white%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>期刊封面设计</text></svg>')">
+                <div class="banner-content">
+                    <h1>期刊封面设计</h1>
+                    <p>精准把握期刊风格要求，提升论文发表成功率</p>
+                    <a href="#" class="banner-btn">了解详情</a>
+                </div>
+            </div>
+            <div class="banner-slide" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 500%22><rect fill=%22%233b82f6%22 width=%221200%22 height=%22500%22/><text x=%22600%22 y=%22250%22 font-family=%22Arial%22 font-size=%2248%22 fill=%22white%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>论文图形摘要</text></svg>')">
+                <div class="banner-content">
+                    <h1>论文图形摘要</h1>
+                    <p>一目了然的图形摘要设计，增强论文传播力和影响力</p>
+                    <a href="#" class="banner-btn">咨询报价</a>
+                </div>
+            </div>
+        </div>
+        <button class="banner-arrow prev" id="bannerPrev">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <button class="banner-arrow next" id="bannerNext">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+        </button>
+        <div class="banner-dots" id="bannerDots">
+            <div class="banner-dot active" data-index="0"></div>
+            <div class="banner-dot" data-index="1"></div>
+            <div class="banner-dot" data-index="2"></div>
+        </div>
+    </section>
+
+    <section class="section services" id="services">
+        <div class="container">
+            <h2 class="section-title">服务<span>范围</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>期刊封面设计</h3>
+                    <p>专业期刊封面定制服务，支持SCI/EI各等级期刊风格</p>
+                    <div class="service-btns">
+                        <button class="btn-primary">查看价格</button>
+                        <button class="btn-outline">立即咨询</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🖼️</div>
+                    <h3>摘要图 TOC</h3>
+                    <p>精美图形摘要设计，一图胜千言，提升论文可读性</p>
+                    <div class="service-btns">
+                        <button class="btn-primary">查看价格</button>
+                        <button class="btn-outline">立即咨询</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✏️</div>
+                    <h3>论文配图美化</h3>
+                    <p>数据图表润色、科研示意图绘制，让数据说话</p>
+                    <div class="service-btns">
+                        <button class="btn-primary">查看价格</button>
+                        <button class="btn-outline">立即咨询</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎬</div>
+                    <h3>科研动画</h3>
+                    <p>动态演示实验过程、机制通路，让复杂原理生动呈现</p>
+                    <div class="service-btns">
+                        <button class="btn-primary">查看价格</button>
+                        <button class="btn-outline">立即咨询</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cases" id="cases">
+        <div class="container">
+            <h2 class="section-title">精选<span>案例</span></h2>
+            <div class="cases-search">
+                <input type="text" placeholder="搜索关键词：材料、生物、封面、动画、TOC..." id="searchInput">
+            </div>
+            <div class="cases-tags">
+                <button class="cases-tag active" data-tag="all">全部</button>
+                <button class="cases-tag" data-tag="材料">材料</button>
+                <button class="cases-tag" data-tag="生物">生物</button>
+                <button class="cases-tag" data-tag="封面">封面</button>
+                <button class="cases-tag" data-tag="动画">动画</button>
+                <button class="cases-tag" data-tag="TOC">TOC</button>
+            </div>
+            <div class="cases-grid" id="casesGrid">
+                <div class="case-card" data-tags="材料,封面">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect fill='%23e2e8f0' width='300' height='200'/><text x='150' y='100' font-family='Arial' font-size='14' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'>材料期刊封面</text></svg>" alt="案例">
+                    <div class="case-card-content">
+                        <span class="case-tag">材料 / 封面</span>
+                        <h4>新型纳米材料期刊封面设计</h4>
+                    </div>
+                </div>
+                <div class="case-card" data-tags="生物,TOC">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect fill='%23e2e8f0' width='300' height='200'/><text x='150' y='100' font-family='Arial' font-size='14' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'>生物TOC图</text></svg>" alt="案例">
+                    <div class="case-card-content">
+                        <span class="case-tag">生物 / TOC</span>
+                        <h4>细胞信号通路图形摘要</h4>
+                    </div>
+                </div>
+                <div class="case-card" data-tags="动画,生物">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect fill='%23e2e8f0' width='300' height='200'/><text x='150' y='100' font-family='Arial' font-size='14' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'>科研动画</text></svg>" alt="案例">
+                    <div class="case-card-content">
+                        <span class="case-tag">动画 / 生物</span>
+                        <h4>蛋白质折叠过程动画演示</h4>
+                    </div>
+                </div>
+                <div class="case-card" data-tags="材料,TOC">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect fill='%23e2e8f0' width='300' height='200'/><text x='150' y='100' font-family='Arial' font-size='14' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'>材料配图</text></svg>" alt="案例">
+                    <div class="case-card-content">
+                        <span class="case-tag">材料 / TOC</span>
+                        <h4>材料结构分析图</h4>
+                    </div>
+                </div>
+                <div class="case-card" data-tags="封面,生物">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect fill='%23e2e8f0' width='300' height='200'/><text x='150' y='100' font-family='Arial' font-size='14' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'>生物封面</text></svg>" alt="案例">
+                    <div class="case-card-content">
+                        <span class="case-tag">封面 / 生物</span>
+                        <h4>神经科学期刊封面</h4>
+                    </div>
+                </div>
+                <div class="case-card" data-tags="动画,材料">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect fill='%23e2e8f0' width='300' height='200'/><text x='150' y='100' font-family='Arial' font-size='14' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'>材料动画</text></svg>" alt="案例">
+                    <div class="case-card-content">
+                        <span class="case-tag">动画 / 材料</span>
+                        <h4>晶体结构演变动画</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="cases-empty" id="casesEmpty">
+                <p>未找到符合条件的案例，请尝试其他关键词或分类</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section process" id="process">
+        <div class="container">
+            <h2 class="section-title">合作<span>流程</span></h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>提交需求</h4>
+                    <p>填写您的绘图需求、期刊要求和参考样本</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>确认风格</h4>
+                    <p>根据您的研究方向和目标期刊确定设计风格</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>制作初稿</h4>
+                    <p>专业设计师制作初稿，通常3-5个工作日</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>确认修改</h4>
+                    <p>根据反馈进行修改完善，直至满意为止</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h4>最终交付</h4>
+                    <p>交付高清源文件，支持各期刊格式要求</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">在线<span>需求表单</span></h2>
+            <div class="form-card">
+                <form id="requirementForm">
+                    <div class="form-group">
+                        <label>姓名 <span class="required">*</span></label>
+                        <input type="text" name="name" required placeholder="请输入您的姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>研究方向 <span class="required">*</span></label>
+                        <input type="text" name="field" required placeholder="如：材料科学、生物医学、化学等">
+                    </div>
+                    <div class="form-group">
+                        <label>绘图需求 <span class="required">*</span></label>
+                        <textarea name="requirement" required placeholder="请详细描述您的绘图需求，包括：图片类型、用途、目标期刊、特殊要求等"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">提交需求</button>
+                </form>
+                <div class="form-success" id="formSuccess">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <h3>提交成功！</h3>
+                    <p>我们会尽快与您联系，感谢您的信任</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">常见<span>问题</span></h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        没有草图可以做吗？
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            可以的！我们提供从概念设计到成品制作的全流程服务。您只需要提供研究内容、实验数据或参考图片，我们的专业设计师会根据您的需求和目标期刊风格进行创作。如有特定想法或参考样本，提供后效果会更好。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        可以按目标期刊风格设计吗？
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            当然可以！我们团队熟悉SCI/EI各等级期刊的审美要求，包括Nature、Science、Cell等顶刊风格。在设计前我们会确认目标期刊，并据此调整配色、布局和整体风格，确保作品符合发表要求。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        交付什么文件格式？
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            我们交付高分辨率源文件（PNG/TIFF/JPEG等），同时提供PSD/AI/EPS等可编辑格式。您可以根据需要自行调整尺寸和格式，完全适配期刊的投稿要求。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        修改次数有限制吗？
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            基础服务包含2-3次免费修改，升级服务可享受更多修改次数。我们承诺直到您满意为止，修改范围包括风格调整、细节优化、颜色修改等。首次沟通时明确需求可大大减少修改次数。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        工期和费用是怎样的？
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            工期根据项目复杂度而定：简单配图3-5个工作日，复杂封面或动画7-15个工作日。费用根据图片类型、难度和尺寸综合评估，提供免费报价服务。添加急单费用可缩短工期。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>科研绘图服务平台</h3>
+                    <p>专注学术插图设计多年，服务超过5000位科研工作者，覆盖材料、生物、化学、医学等领域。助力科研成果可视化，提升论文发表竞争力。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#">服务范围</a></li>
+                        <li><a href="#">精选案例</a></li>
+                        <li><a href="#">合作流程</a></li>
+                        <li><a href="#">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>联系我们</h4>
+                    <ul>
+                        <li><a href="#">电话：400-888-9999</a></li>
+                        <li><a href="#">邮箱：service@example.com</a></li>
+                        <li><a href="#">微信：sci_illustration</a></li>
+                        <li><a href="#">地址：北京市海淀区中关村</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 科研绘图服务平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+
+            const bannerTrack = document.getElementById('bannerTrack');
+            const bannerPrev = document.getElementById('bannerPrev');
+            const bannerNext = document.getElementById('bannerNext');
+            const bannerDots = document.getElementById('bannerDots');
+            const dots = bannerDots.querySelectorAll('.banner-dot');
+            let currentSlide = 0;
+            const totalSlides = 3;
+            let autoplayInterval;
+            let isHovering = false;
+
+            function goToSlide(index) {
+                currentSlide = index;
+                if (currentSlide >= totalSlides) currentSlide = 0;
+                if (currentSlide < 0) currentSlide = totalSlides - 1;
+                bannerTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentSlide);
+                });
+            }
+
+            function startAutoplay() {
+                autoplayInterval = setInterval(() => {
+                    if (!isHovering) {
+                        goToSlide(currentSlide + 1);
+                    }
+                }, 5000);
+            }
+
+            bannerPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+            bannerNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    goToSlide(parseInt(dot.dataset.index));
+                });
+            });
+
+            const banner = document.getElementById('banner');
+            banner.addEventListener('mouseenter', () => isHovering = true);
+            banner.addEventListener('mouseleave', () => isHovering = false);
+
+            startAutoplay();
+
+            const searchInput = document.getElementById('searchInput');
+            const tagButtons = document.querySelectorAll('.cases-tag');
+            const caseCards = document.querySelectorAll('.case-card');
+            const casesEmpty = document.getElementById('casesEmpty');
+            let activeTag = 'all';
+            let searchTerm = '';
+
+            function filterCases() {
+                let visibleCount = 0;
+                caseCards.forEach(card => {
+                    const tags = card.dataset.tags.split(',');
+                    const title = card.querySelector('h4').textContent.toLowerCase();
+                    const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+                    const matchesSearch = searchTerm === '' || title.includes(searchTerm);
+                    if (matchesTag && matchesSearch) {
+                        card.style.display = '';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                casesEmpty.classList.toggle('show', visibleCount === 0);
+            }
+
+            tagButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tagButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeTag = btn.dataset.tag;
+                    filterCases();
+                });
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                searchTerm = e.target.value.toLowerCase();
+                filterCases();
+            });
+
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                question.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('open');
+                    faqItems.forEach(i => {
+                        i.classList.remove('open');
+                        i.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                    }
+                });
+            });
+
+            const form = document.getElementById('requirementForm');
+            const formSuccess = document.getElementById('formSuccess');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const name = formData.get('name').trim();
+                const field = formData.get('field').trim();
+                const requirement = formData.get('requirement').trim();
+
+                if (!name || !field || !requirement) {
+                    return;
+                }
+
+                form.style.display = 'none';
+                formSuccess.classList.add('show');
+
+                setTimeout(() => {
+                    form.style.display = '';
+                    formSuccess.classList.remove('show');
+                    form.reset();
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
